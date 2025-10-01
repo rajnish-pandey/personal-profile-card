@@ -1,0 +1,59 @@
+<!-- src/app/components/profile-card/profile-card.component.html -->
+<div class="card" appHighlight>
+  <div class="card-top">
+    <div class="avatar-wrap">
+      <img [src]="user.profileImage" alt="{{user.name}}'s photo" class="avatar">
+    </div>
+
+    <div class="actions">
+      <button *ngIf="!editMode" class="btn small" (click)="toggleEdit()">Edit</button>
+
+      <div *ngIf="editMode" class="edit-actions">
+        <button class="btn small save" (click)="saveEdit()">Save</button>
+        <button class="btn small cancel" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Name -->
+  <h2 *ngIf="!editMode" class="name">{{ user.name }}</h2>
+  <div *ngIf="editMode" class="field">
+    <input [(ngModel)]="editProfile.name" placeholder="Name">
+  </div>
+
+  <!-- Age -->
+  <p class="muted">Age:
+    <span *ngIf="!editMode">{{ user.age }}</span>
+    <span *ngIf="editMode"><input type="number" [(ngModel)]="editProfile.age"></span>
+  </p>
+
+  <!-- Bio (hide if empty) -->
+  <section class="bio">
+    <p *ngIf="!editMode && user.bio; else noBio">{{ user.bio }}</p>
+
+    <div *ngIf="editMode">
+      <textarea rows="3" [(ngModel)]="editProfile.bio" placeholder="Write a short bio"></textarea>
+    </div>
+
+    <ng-template #noBio><em>No bio available</em></ng-template>
+  </section>
+
+  <!-- Skills -->
+  <h4>Skills:</h4>
+  <ul class="skills-list">
+    <li *ngFor="let skill of user.skills; let i = index; trackBy: trackBySkill">
+      <span class="skill">{{ skill | uppercaseSkills }}</span>
+      <button class="btn icon" title="Remove skill" (click)="removeSkill(i)">✕</button>
+    </li>
+  </ul>
+
+  <!-- Add skill -->
+  <div class="add-skill">
+    <input [(ngModel)]="newSkill" (keyup.enter)="addSkill()" placeholder="Add a skill">
+    <button class="btn small" (click)="addSkill()">Add</button>
+  </div>
+
+  <div class="cta">
+    <button class="btn primary" (click)="sayHello()">Say Hello</button>
+  </div>
+</div>

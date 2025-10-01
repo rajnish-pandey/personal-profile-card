@@ -1,0 +1,52 @@
+/* src/app/components/profile-card/profile-card.component.scss */
+.card {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 1.4rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(16,24,40,0.06);
+  transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+  text-align: center;
+  color: inherit;
+}
+
+:host-context(.dark-theme) .card {
+  background: #111827;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  color: #e6eef8;
+}
+
+.card-top {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.avatar-wrap { width: 90px; margin: 0 auto; }
+.avatar { width: 90px; height:90px; border-radius:50%; object-fit:cover; display:block; margin: 0 auto; }
+
+.actions { display:flex; gap:0.6rem; align-items:center; }
+.btn.small { padding: 0.4rem 0.7rem; font-size:0.85rem; border-radius:8px; }
+.btn.save { background: #06b6d4; color: #fff; }
+.btn.cancel { background: transparent; }
+
+.name { margin: 0.25rem 0 0.5rem; font-size:1.45rem; }
+
+.muted { color: #6b7280; margin: 0.4rem 0; }
+
+.bio { margin: 0.6rem 0; font-size: 0.98rem; line-height:1.4; }
+.skills-list { display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; list-style:none; padding:0; margin:0.25rem 0 0.6rem; }
+.skills-list li { display:flex; align-items:center; gap:0.5rem; background:#f3f4f6; padding:0.35rem 0.6rem; border-radius:999px; }
+:host-context(.dark-theme) .skills-list li { background: rgba(255,255,255,0.04); }
+
+.skill { font-weight:600; }
+
+.add-skill { display:flex; gap:0.5rem; justify-content:center; align-items:center; margin-top:0.6rem; }
+.add-skill input { padding:0.45rem 0.6rem; border-radius:8px; border:1px solid #e6e6e6; }
+:host-context(.dark-theme) .add-skill input { background: transparent; border-color: rgba(255,255,255,0.06); color: #e6eef8; }
+
+.cta { margin-top:1rem; }
+.btn.primary { background: #2563eb; color: white; padding: 0.6rem 1.2rem; border-radius:10px; font-weight:700; }
+.btn.icon { background: transparent; border: none; cursor: pointer; font-size:0.85rem; }

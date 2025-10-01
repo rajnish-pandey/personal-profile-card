@@ -1,0 +1,40 @@
+/* src/app/app.component.scss */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f3f4f6;
+  padding: 2rem 1rem;
+  transition: background 0.25s ease, color 0.25s ease;
+  color: #111827;
+  font-family: Inter, Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:host.dark-theme {
+  background: #0f1724;
+  color: #e6eef8;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  background: #ffffff;
+  border: none;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn.secondary {
+  background: #fff;
+}
+.loading {
+  text-align: center;
+  font-size: 1.05rem;
+  opacity: 0.8;
+}
